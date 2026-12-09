@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact & Inquiry | DGE Consulting & Trading</title>
+<meta name="description" content="Submit a pharmaceutical consulting, sourcing or product inquiry, or a real estate question, to DGE Consulting & Trading in Vienna.">
+<meta property="og:title" content="Contact & Inquiry | DGE Consulting & Trading">
+<meta property="og:description" content="Submit a pharmaceutical consulting, sourcing or product inquiry, or a real estate question, to DGE Consulting & Trading in Vienna.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="assets/img/dge-icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="index.html"><img src="assets/img/dge-logo-navy.svg" alt="DGE Consulting &amp; Trading" width="94" height="46"></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="index.html">Home</a>
+<a href="pharma.html">Pharma</a>
+<a href="real-estate.html">Real Estate</a>
+<a href="about.html">About</a>
+<a href="contact.html" aria-current="page">Contact</a>
+<a class="btn" href="contact.html#inquiry">Submit an Inquiry</a>
+</nav>
+</div>
+</header>
+<main id="main">
+
+<section class="page-hero"><div class="wrap stack" style="gap:16px">
+<span class="eyebrow">Contact &amp; Inquiry</span>
+<h1>Tell us what you need</h1>
+<p class="lead">Send a consulting request, a product inquiry or a real estate question. We review every inquiry and reply within 2 business days.</p>
+</div></section>
+
+<section class="band" id="inquiry"><div class="wrap form-layout">
+<div>
+<div class="success" id="success" hidden tabindex="-1">
+<h2>Thank you, your inquiry has been received</h2>
+<p>Your reference number is <strong id="ref"></strong>. We reply within 2 business days.</p>
+<div><button type="button" class="btn ghost" id="again">Send another inquiry</button></div>
+</div>
+<form id="inquiry-form" action="#" method="post" novalidate>
+<input class="hp" type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+<fieldset>
+<legend>1. What is your inquiry about?</legend>
+<div class="types" role="radiogroup">
+<label><input type="radio" name="type" value="product" checked><span>Specific product</span></label>
+<label><input type="radio" name="type" value="consulting"><span>Consulting / Sourcing</span></label>
+<label><input type="radio" name="type" value="list"><span>Full product list</span></label>
+<label><input type="radio" name="type" value="realestate"><span>Real Estate</span></label>
+<label><input type="radio" name="type" value="general"><span>General / Partnership</span></label>
+</div>
+</fieldset>
+
+<fieldset data-show="product consulting">
+<legend>2. Your requirement</legend>
+<div class="fields">
+<div class="field"><label for="product">Product name or active ingredient (INN) <span data-req-label>*</span></label><input id="product" name="product" list="products" placeholder="e.g. Imatinib 400 mg" data-required-for="product"><span class="err">Please enter the product or active ingredient.</span></div>
+<div class="field"><label for="area">Therapeutic area</label><select id="area" name="area"><option value="">Select an area</option><option>Oncology &amp; Immunosuppressants</option><option>Anti-infectives &amp; Antivirals</option><option>Cardiovascular &amp; Diabetes</option><option>General Medicines</option><option>Food Supplements &amp; OTC</option><option>Medical &amp; Laboratory Supplies</option><option>Other</option></select></div>
+<div class="field"><label for="form">Dosage form and strength</label><input id="form" name="dosage" placeholder="e.g. Tablets, 400 mg"></div>
+<div class="field"><label for="qty">Quantity *</label><input id="qty" name="quantity" placeholder="e.g. 50,000 packs" data-required-for="product consulting"><span class="err">Please enter the quantity.</span></div>
+<div class="field"><label for="dest">Destination country *</label><select id="dest" name="destination" data-countries data-required-for="product consulting"><option value="">Select a country</option></select><span class="err">Please select the destination country.</span></div>
+<div class="field"><label for="terms">Delivery terms and timeline</label><input id="terms" name="delivery" placeholder="e.g. CIF, within 8 weeks"></div>
+<div class="field full"><label for="quality">Quality and certification requirements</label><input id="quality" name="quality" placeholder="e.g. WHO-GMP, EU-GMP, CoA, CPP"></div>
+<div class="field"><label for="reg">Registration status in destination country</label><select id="reg" name="registration"><option value="">Select</option><option>Product is registered</option><option>Registration dossier needed</option><option>Not sure</option></select></div>
+</div>
+<datalist id="products"></datalist>
+</fieldset>
+
+<fieldset>
+<legend data-num>3. Details</legend>
+<div class="fields">
+<div class="field full"><label for="msg">Describe your request *</label><textarea id="msg" name="message" placeholder="Anything that helps us understand your need" data-required-for="all"></textarea><span class="err">Please describe your request.</span></div>
+<div class="field full"><label for="file">Attachment (optional)</label><input id="file" name="attachment" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx"><span class="hint">Specification, tender document or product list. PDF, Word or Excel, max. 10 MB.</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend data-num>4. Your company</legend>
+<div class="fields">
+<div class="field"><label for="company">Company name *</label><input id="company" name="company" autocomplete="organization" data-required-for="all"><span class="err">Please enter your company name.</span></div>
+<div class="field"><label for="ctype">Company type</label><select id="ctype" name="company_type"><option value="">Select</option><option>Pharmaceutical manufacturer</option><option>Wholesaler / distributor</option><option>Importer / exporter</option><option>Hospital / ministry / institution</option><option>Trading company</option><option>Private individual</option><option>Other</option></select></div>
+<div class="field"><label for="name">Contact name *</label><input id="name" name="name" autocomplete="name" data-required-for="all"><span class="err">Please enter your name.</span></div>
+<div class="field"><label for="role">Role</label><input id="role" name="role" autocomplete="organization-title"></div>
+<div class="field"><label for="email">Business email *</label><input id="email" name="email" type="email" autocomplete="email" data-required-for="all"><span class="err">Please enter a valid email address.</span></div>
+<div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+<div class="field"><label for="country">Country *</label><select id="country" name="country" data-countries data-required-for="all"><option value="">Select a country</option></select><span class="err">Please select your country.</span></div>
+<div class="field"><label for="web">Company website</label><input id="web" name="company_website" type="url" placeholder="https://"></div>
+</div>
+</fieldset>
+
+<div class="stack" style="border-top:1px solid var(--line);padding-top:24px">
+<div class="field" id="consent-field"><label class="consent" for="consent"><input id="consent" name="consent" type="checkbox" data-required-for="all">I agree that DGE Consulting &amp; Trading GmbH processes my data to answer this inquiry, as described in the <a href="privacy.html">Privacy Policy</a>. *</label><span class="err">Please confirm to continue.</span></div>
+<div class="btn-row" style="align-items:center"><button type="submit" class="btn">Submit Inquiry</button><span class="hint">* Required fields</span></div>
+</div>
+</form>
+</div>
+
+<aside class="stack" style="gap:20px">
+<div class="aside-card">
+<h2 style="font-size:1.2rem">Direct contact</h2>
+<p>DGE Consulting &amp; Trading GmbH<br>Cobenzlgasse 130/2<br>1190 Vienna, Austria</p>
+<p><a href="mailto:office@dgetrading.com">office@dgetrading.com</a></p>
+</div>
+<div class="aside-card">
+<h2 style="font-size:1.2rem">What happens next</h2>
+<ol><li>You receive a confirmation with a reference number.</li><li>We review your request and contact suitable suppliers.</li><li>We send a proposal or follow-up questions within 2 business days.</li></ol>
+</div>
+</aside>
+</div></section>
+
+</main>
+<footer class="site-footer">
+<div class="wrap top">
+<div>
+<img src="assets/img/dge-logo-white.svg" alt="DGE Consulting &amp; Trading" width="106" height="52">
+<p>DGE Consulting &amp; Trading GmbH<br>Cobenzlgasse 130/2, 1190 Vienna, Austria</p>
+</div>
+<div>
+<h3>Company</h3>
+<ul><li><a href="pharma.html">Pharma</a></li><li><a href="real-estate.html">Real Estate</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+</div>
+<div>
+<h3>Legal</h3>
+<ul><li><a href="impressum.html">Impressum</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="disclaimer.html">Professional Disclaimer</a></li></ul>
+</div>
+</div>
+<div class="wrap bottom"><span>© 2026 DGE Consulting &amp; Trading GmbH · FN 483865t · UID ATU72951157</span><span>Product information is intended for healthcare and trade professionals only.</span></div>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
