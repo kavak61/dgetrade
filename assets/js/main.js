@@ -27,7 +27,7 @@
     a.href = 'mailto:' + addr; a.textContent = addr;
     el.textContent = ''; el.appendChild(a);
   });
-  var CONTACT_EMAIL = ['office', 'dgetrading.com'].join('@');
+  var CONTACT_EMAIL = ['office', 'dgetrade.com'].join('@');
 
   var form = document.getElementById('inquiry-form');
   if (!form) return;

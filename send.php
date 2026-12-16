@@ -1,7 +1,7 @@
 <?php
 // DGE inquiry form handler for standard PHP hosting.
 // Set the two addresses below, upload with the site, and the form on contact.html posts here.
-$TO   = 'office@dgetrading.com';      // where inquiries are delivered (confirm with the owners)
+$TO   = 'office@dgetrade.com';        // where inquiries are delivered
 $FROM = 'website@dgetrade.com';     // a sender address on the dgetrade.com domain
 
 header('Content-Type: application/json; charset=utf-8');
