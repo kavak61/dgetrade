@@ -2,9 +2,9 @@
 (function () {
   'use strict';
 
-  // ---- Where the form is sent. send.php ships with the site (PHP hosting).
+  // ---- Where the form is sent: the Vercel Function in api/send.mjs (emails via Resend).
   // To use a form service instead (e.g. Formspree), put its URL here.
-  var FORM_ENDPOINT = 'send.php';
+  var FORM_ENDPOINT = '/api/send';
 
   // ---- Mobile menu
   var btn = document.querySelector('.menu-btn');
@@ -97,7 +97,7 @@
   });
 
   var file = document.getElementById('file');
-  function fileOk() { return !file || !file.files.length || file.files[0].size <= 10 * 1024 * 1024; }
+  function fileOk() { return !file || !file.files.length || file.files[0].size <= 4 * 1024 * 1024; }
 
   var success = document.getElementById('success');
   var submitBtn = form.querySelector('button[type="submit"]');
@@ -109,7 +109,7 @@
       if (el.closest('fieldset[hidden]')) { mark(el, true); return; }
       var ok = validField(el); mark(el, ok); if (!ok && !firstBad) firstBad = el;
     });
-    if (!fileOk()) { alertInline('The attachment is larger than 10 MB.'); return; }
+    if (!fileOk()) { alertInline('The attachment is larger than 4 MB.'); return; }
     if (firstBad) { firstBad.focus(); return; }
 
     var ref = 'DGE-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
