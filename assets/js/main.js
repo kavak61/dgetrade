@@ -17,8 +17,21 @@
     });
   }
 
+  // ---- Email addresses: assembled at runtime so the plain address never sits in the HTML
+  // for scrapers. Markup: <span class="js-email" data-u="office" data-d="example" data-t="com">
+  function siteEmail(el) { return el.getAttribute('data-u') + '@' + el.getAttribute('data-d') + '.' + el.getAttribute('data-t'); }
+  var emailEls = document.querySelectorAll('.js-email');
+  emailEls.forEach(function (el) {
+    var addr = siteEmail(el);
+    var a = document.createElement('a');
+    a.href = 'mailto:' + addr; a.textContent = addr;
+    el.textContent = ''; el.appendChild(a);
+  });
+  var CONTACT_EMAIL = ['office', 'dgetrade.com'].join('@');
+
   var form = document.getElementById('inquiry-form');
   if (!form) return;
+  var loadedAt = Date.now();
 
   // ---- Country lists
   var COUNTRIES = ['Afghanistan','Albania','Algeria','Andorra','Angola','Antigua and Barbuda','Argentina','Armenia','Australia','Austria','Azerbaijan','Bahamas','Bahrain','Bangladesh','Barbados','Belarus','Belgium','Belize','Benin','Bhutan','Bolivia','Bosnia and Herzegovina','Botswana','Brazil','Brunei','Bulgaria','Burkina Faso','Burundi','Cabo Verde','Cambodia','Cameroon','Canada','Central African Republic','Chad','Chile','China','Colombia','Comoros','Congo','Congo (Democratic Republic)','Costa Rica','Côte d’Ivoire','Croatia','Cuba','Cyprus','Czech Republic','Denmark','Djibouti','Dominica','Dominican Republic','Ecuador','Egypt','El Salvador','Equatorial Guinea','Eritrea','Estonia','Eswatini','Ethiopia','Fiji','Finland','France','Gabon','Gambia','Georgia','Germany','Ghana','Greece','Grenada','Guatemala','Guinea','Guinea-Bissau','Guyana','Haiti','Honduras','Hong Kong','Hungary','Iceland','India','Indonesia','Iran','Iraq','Ireland','Israel','Italy','Jamaica','Japan','Jordan','Kazakhstan','Kenya','Kiribati','Kosovo','Kuwait','Kyrgyzstan','Laos','Latvia','Lebanon','Lesotho','Liberia','Libya','Liechtenstein','Lithuania','Luxembourg','Madagascar','Malawi','Malaysia','Maldives','Mali','Malta','Marshall Islands','Mauritania','Mauritius','Mexico','Micronesia','Moldova','Monaco','Mongolia','Montenegro','Morocco','Mozambique','Myanmar','Namibia','Nauru','Nepal','Netherlands','New Zealand','Nicaragua','Niger','Nigeria','North Korea','North Macedonia','Norway','Oman','Pakistan','Palau','Palestine','Panama','Papua New Guinea','Paraguay','Peru','Philippines','Poland','Portugal','Qatar','Romania','Russia','Rwanda','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Samoa','San Marino','São Tomé and Príncipe','Saudi Arabia','Senegal','Serbia','Seychelles','Sierra Leone','Singapore','Slovakia','Slovenia','Solomon Islands','Somalia','South Africa','South Korea','South Sudan','Spain','Sri Lanka','Sudan','Suriname','Sweden','Switzerland','Syria','Taiwan','Tajikistan','Tanzania','Thailand','Timor-Leste','Togo','Tonga','Trinidad and Tobago','Tunisia','Turkey','Turkmenistan','Tuvalu','Uganda','Ukraine','United Arab Emirates','United Kingdom','United States','Uruguay','Uzbekistan','Vanuatu','Vatican City','Venezuela','Vietnam','Yemen','Zambia','Zimbabwe'];
@@ -100,6 +113,7 @@
     if (firstBad) { firstBad.focus(); return; }
 
     var ref = 'DGE-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    form.elements.elapsed.value = String(Date.now() - loadedAt);
     var data = new FormData(form);
     data.append('reference', ref);
     form.querySelectorAll('fieldset[hidden] [name]').forEach(function (el) { data.delete(el.name); });
@@ -112,7 +126,7 @@
       document.getElementById('ref').textContent = ref;
       form.hidden = true; success.hidden = false; success.focus();
     }).catch(function () {
-      alertInline('Your inquiry could not be sent. Please try again, or email us at office@dgetrading.com.');
+      alertInline('Your inquiry could not be sent. Please try again, or email us at ' + CONTACT_EMAIL + '.');
     }).finally(function () { submitBtn.disabled = false; submitBtn.textContent = 'Submit Inquiry'; });
   });
 
@@ -127,7 +141,7 @@
   }
 
   document.getElementById('again').addEventListener('click', function () {
-    form.reset(); applyType(); success.hidden = true; form.hidden = false;
+    form.reset(); applyType(); loadedAt = Date.now(); success.hidden = true; form.hidden = false;
     form.querySelectorAll('.invalid').forEach(function (f) { f.classList.remove('invalid'); });
     window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY - 120 });
   });

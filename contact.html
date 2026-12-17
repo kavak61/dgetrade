@@ -48,7 +48,8 @@
 <div><button type="button" class="btn ghost" id="again">Send another inquiry</button></div>
 </div>
 <form id="inquiry-form" action="#" method="post" novalidate>
-<input class="hp" type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="hp" aria-hidden="true"><label for="website_url">Leave this field empty</label><input id="website_url" type="text" name="website_url" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="elapsed" value="">
 <fieldset>
 <legend>1. What is your inquiry about?</legend>
 <div class="types" role="radiogroup">
@@ -108,7 +109,7 @@
 <div class="aside-card">
 <h2 style="font-size:1.2rem">Direct contact</h2>
 <p>DGE Consulting &amp; Trading GmbH<br>Cobenzlgasse 130/2<br>1190 Vienna, Austria</p>
-<p><a href="mailto:office@dgetrading.com">office@dgetrading.com</a></p>
+<p><span class="js-email" data-u="office" data-d="dgetrade" data-t="com"><noscript>office [at] dgetrade [dot] com</noscript></span></p>
 </div>
 <div class="aside-card">
 <h2 style="font-size:1.2rem">What happens next</h2>

@@ -1,12 +1,23 @@
 <?php
 // DGE inquiry form handler for standard PHP hosting.
 // Set the two addresses below, upload with the site, and the form on contact.html posts here.
-$TO   = 'office@dgetrading.com';      // where inquiries are delivered (confirm with the owners)
+$TO   = 'office@dgetrade.com';        // where inquiries are delivered
 $FROM = 'website@dgetrade.com';     // a sender address on the dgetrade.com domain
 
 header('Content-Type: application/json; charset=utf-8');
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); echo '{"ok":false}'; exit; }
-if (!empty($_POST['website_url'])) { echo '{"ok":true}'; exit; }   // honeypot: silently drop bots
+// Spam checks. Bots get a fake success so they do not learn what tripped them.
+// 1. Honeypot: a hidden field humans never see or fill.
+if (!empty($_POST['website_url'])) { echo '{"ok":true}'; exit; }
+// 2. Timing: the page script records how long the form was open. Missing (direct POST
+//    without the page) or under 3 seconds means a bot.
+$elapsed = (int)($_POST['elapsed'] ?? 0);
+if ($elapsed < 3000) { echo '{"ok":true}'; exit; }
+// 3. Same-site check: browsers send Origin on POST; reject posts made from other sites.
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if ($origin !== '' && parse_url($origin, PHP_URL_HOST) !== preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? '')) { http_response_code(403); echo '{"ok":false}'; exit; }
+// 4. Link flood: more than 3 links in the message is almost always spam.
+if (preg_match_all('~https?://~i', (string)($_POST['message'] ?? '')) > 3) { echo '{"ok":true}'; exit; }
 
 function f($k) { return trim(str_replace(["\r", "\n"], ' ', (string)($_POST[$k] ?? ''))); }
 $email = filter_var(f('email'), FILTER_VALIDATE_EMAIL);
